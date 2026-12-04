@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17181e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CatNap TV">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>CatNap TV</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">◈</div><div><b>CATNAP TV</b><small>ENTERTAINMENT OS</small></div></div>
+      <div class="clock"><b id="clock">--:--</b><small id="date"></small></div>
+    </header>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-page="home">Home</button>
+      <button class="nav-btn" data-page="apps">Apps</button>
+      <button class="nav-btn" data-page="live">Live TV</button>
+      <button class="nav-btn" data-page="ai">CatNap AI</button>
+      <button class="nav-btn" data-page="settings">Settings</button>
+    </nav>
+    <main>
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <span class="eyebrow">YOUR ENTERTAINMENT HUB</span>
+          <h1>Entertainment<br>starts here.</h1>
+          <p>Your apps, your shows, your TV.</p>
+          <button class="primary" data-go="apps">Explore apps <span>→</span></button>
+        </div>
+        <div class="section-head"><h2>Your apps</h2><button class="text-btn" data-go="apps">See all</button></div>
+        <div class="app-grid compact" id="home-apps"></div>
+        <div class="panel ai-promo">
+          <div class="ai-icon">✦</div><div class="grow"><h3>Meet CatNap AI</h3><p>Find apps and navigate your TV with natural commands.</p></div>
+          <button class="secondary" data-go="ai">Open AI</button>
+        </div>
+        <div class="panel recent"><div><h3>Recently opened</h3><p id="recent-app">Nothing opened yet</p></div><span>◷</span></div>
+      </section>
+      <section class="page" id="page-apps">
+        <div class="page-heading"><span class="eyebrow">YOUR LIBRARY</span><h1>Apps</h1><p>Tap an app to open its service.</p></div>
+        <div class="app-grid" id="all-apps"></div>
+      </section>
+      <section class="page" id="page-live">
+        <div class="page-heading"><span class="eyebrow">CHANNEL GUIDE</span><h1>Live TV</h1></div>
+        <div class="panel empty-state"><div class="big-icon">◉</div><h2>Your live TV hub</h2><p>Live channels aren't connected yet. A supported channel provider or your own authorized stream source can be added in a future version.</p></div>
+      </section>
+      <section class="page" id="page-ai">
+        <div class="page-heading"><span class="eyebrow">YOUR TV ASSISTANT</span><h1>CatNap AI <span class="sparkle">✦</span></h1><p>Ask me to open an app or move around CatNap TV.</p></div>
+        <div class="chat-panel">
+          <div class="assistant-line"><div class="ai-icon">✦</div><div class="bubble" id="ai-reply">Hey! I'm CatNap AI. Try “open YouTube”, “show my apps”, or “go to settings”.</div></div>
+          <div class="suggestions">
+            <button class="chip" data-prompt="Open YouTube">Open YouTube</button>
+            <button class="chip" data-prompt="Show my apps">Show my apps</button>
+            <button class="chip" data-prompt="Go to settings">Go to settings</button>
+            <button class="chip" data-prompt="Go home">Go home</button>
+          </div>
+          <form id="ai-form" class="composer">
+            <input id="ai-input" autocomplete="off" placeholder="Tell CatNap what to do…" aria-label="Message CatNap AI">
+            <button class="primary send" type="submit" aria-label="Send">➤</button>
+          </form>
+          <p class="tiny-note">Local assistant mode is active. Online AI chat can be connected through a secure, adult-managed backend.</p>
+        </div>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="page-heading"><span class="eyebrow">MAKE IT YOURS</span><h1>Settings</h1></div>
+        <div class="panel settings-panel">
+          <h3>Appearance</h3><p>Choose your CatNap TV accent.</p>
+          <div class="theme-options">
+            <button class="theme-choice selected" data-theme="purple"><i class="swatch purple"></i>Purple</button>
+            <button class="theme-choice" data-theme="blue"><i class="swatch blue"></i>Blue</button>
+            <button class="theme-choice" data-theme="teal"><i class="swatch teal"></i>Teal</button>
+          </div>
+          <hr>
+          <h3>Favorite apps</h3><p>Favorites appear first on your home screen.</p>
+          <div id="favorite-settings" class="favorite-list"></div>
+          <hr>
+          <h3>About</h3><p>CatNap TV · Prototype 0.2.0</p>
+          <button id="reset-settings" class="secondary">Reset preferences</button>
+        </div>
+      </section>
+    </main>
+    <footer><span>CATNAP TV © 2026</span><span>MADE FOR iPAD</span></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
